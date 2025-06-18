@@ -18,25 +18,25 @@ Proyek ini adalah implementasi sistem **Single Sign-On (SSO)** menggunakan **Nex
 
 ```bash
 src/
-├── @types/              # Tipe-tipe global dan custom
-├── app/                 # App Router directory
-│   ├── (backend)/api/v1     # API route handlers (auth, tokens, etc.) (BACKEND AREA)
-│   ├── (frontend)     # API route handlers (auth, tokens, etc.) (BACKEND AREA)
+├── @types/                # Tipe-tipe global dan custom
+├── app/                   # App Router directory
+│   ├── (backend)/api/v1   # API route handlers (auth, tokens, etc.) (BACKEND AREA)
+│   ├── (frontend)         # API route handlers (auth, tokens, etc.) (BACKEND AREA)
   │   ├── (auth)/          # Halaman terkait login, register, dll.
   │   ├── (protected)/     # Rute yang memerlukan autentikasi
   │   └── (public)/        # Rute umum (home, about, dll.)
-│   ├── globals.css      # Global CSS
-│   ├── icon.ico         # Favicon
-│   ├── layout.tsx       # Root layout
-│   ├── not-found.tsx    # Custom 404
-│   └── providers.tsx    # Context Providers (Theme/Auth)
-├── assets/              # Gambar/icon statis
-├── components/          # Komponen UI reusable
-├── config/              # Konfigurasi global (env, constants)
-├── constants/           # Nilai tetap untuk sistem
-├── lib/                 # Helper dan utilitas (auth, crypto)
-├── store/               # State management (Zustand/Context)
-├── validation/          # Skema validasi (Yup/Zod)
+│   ├── globals.css        # Global CSS
+│   ├── icon.ico           # Favicon
+│   ├── layout.tsx         # Root layout
+│   ├── not-found.tsx      # Custom 404
+│   └── providers.tsx      # Context Providers (Theme/Auth)
+├── assets/                # Gambar/icon statis
+├── components/            # Komponen UI reusable
+├── config/                # Konfigurasi global (env, constants)
+├── constants/             # Nilai tetap untuk sistem
+├── lib/                   # Helper dan utilitas (auth, crypto)
+├── store/                 # State management (Zustand/Context)
+├── validation/            # Skema validasi (Yup/Zod)
 
 ```
 
