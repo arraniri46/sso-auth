@@ -6,11 +6,11 @@ Proyek ini adalah implementasi sistem **Single Sign-On (SSO)** menggunakan **Nex
 
 ## ✨ Fitur
 
-- 🔐 Sistem login/logout dengan SSO
-- 🍪 Token disimpan menggunakan HTTP-only cookies
-- 🧠 Middleware untuk proteksi halaman (route guarding)
-- 📦 API terintegrasi via `app/api/`
-- 📁 App Router architecture (`app/` folder)
+-   🔐 Sistem login/logout dengan SSO
+-   🍪 Token disimpan menggunakan HTTP-only cookies
+-   🧠 Middleware untuk proteksi halaman (route guarding)
+-   📦 API terintegrasi via `app/api/`
+-   📁 App Router architecture (`app/` folder)
 
 ---
 
@@ -40,18 +40,17 @@ src/
 
 ```
 
-
 ---
 
 ## 🚀 Fitur Utama
 
-- ✅ SSO Login
-- ✅ JWT-based API authentication
-- ✅ Middleware untuk proteksi rute
-- ✅ Autentikasi sisi server & client
-- ✅ Struktur modular dan scalable
-- ✅ Dukungan multi-role (admin, user, dll)
-- ✅ Dukungan multi-domain (opsional)
+-   ✅ SSO Login
+-   ✅ JWT-based API authentication
+-   ✅ Middleware untuk proteksi rute
+-   ✅ Autentikasi sisi server & client
+-   ✅ Struktur modular dan scalable
+-   ✅ Dukungan multi-role (admin, user, dll)
+-   ✅ Dukungan multi-domain (opsional)
 
 ---
 
@@ -63,12 +62,14 @@ git clone https://github.com/Kanwil-Kementerian-Hukum-Sumut/sso-auth.git
 cd sso-auth
 ```
 
-# 2. Install dependencies
+## 2. Install dependencies
+
 ```bash
 npm install
 ```
 
-# 3. Buat .env.local
+## 3. Buat .env.local
+
 ```bash
 cp .env.example .env.local
 ```
@@ -80,6 +81,7 @@ NEXT_PUBLIC_BASE_URL=http://localhost:3000
 ```
 
 🧪 Development
+
 ```bash
 npm run dev
 ```
@@ -90,3 +92,34 @@ npm run dev
 npm run build
 npm run start
 ```
+
+🤝 Cara Kontribusi
+Kami sangat terbuka terhadap kontribusi dari siapa saja. Berikut langkah-langkah umum untuk berkontribusi:
+
+Fork repositori ini ke akun GitHub kamu.
+
+Clone hasil fork ke lokal:
+
+```bash
+git clone https://github.com/username-kamu/nama-repo.git
+cd nama-repo
+Buat branch baru untuk perubahanmu:
+```
+
+```bash
+git checkout -b feat/nama-fitur-atau-fix
+Lakukan perubahan di lokal, lalu commit:
+```
+
+```bash
+git add .
+git commit -m "Menambahkan fitur xxx"
+```
+
+Push ke GitHub:
+
+```bash
+git push origin fitur/nama-fitur-atau-fix
+```
+
+Buat Pull Request dari GitHub dan jelaskan perubahan yang kamu buat.
