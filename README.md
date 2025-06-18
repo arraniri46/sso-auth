@@ -20,10 +20,11 @@ Proyek ini adalah implementasi sistem **Single Sign-On (SSO)** menggunakan **Nex
 src/
 ├── @types/              # Tipe-tipe global dan custom
 ├── app/                 # App Router directory
-│   ├── (api)/api/v1     # API route handlers (auth, tokens, etc.) (BACKEND AREA)
-│   ├── (auth)/          # Halaman terkait login, register, dll.
-│   ├── (protected)/     # Rute yang memerlukan autentikasi
-│   └── (public)/        # Rute umum (home, about, dll.)
+│   ├── (backend)/api/v1     # API route handlers (auth, tokens, etc.) (BACKEND AREA)
+│   ├── (frontend)     # API route handlers (auth, tokens, etc.) (BACKEND AREA)
+  │   ├── (auth)/          # Halaman terkait login, register, dll.
+  │   ├── (protected)/     # Rute yang memerlukan autentikasi
+  │   └── (public)/        # Rute umum (home, about, dll.)
 │   ├── globals.css      # Global CSS
 │   ├── icon.ico         # Favicon
 │   ├── layout.tsx       # Root layout
