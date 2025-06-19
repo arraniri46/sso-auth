@@ -1,3 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :root {
+        scroll-behavior: smooth;
+
+        --primary: 28 31 94;
+        --secondary: 255 237 0;
+        --tertiary: 255 237 0;
+    }
+
+    html {
+        @apply font-public-sans;
+    }
+
+    h1 {
+        @apply text-5xl lg:text-7xl 2xl:text-8xl;
+    }
+
+    h2 {
+        @apply text-3xl sm:text-4xl md:text-5xl;
+    }
+
+    h3 {
+        @apply text-2xl md:text-3xl;
+    }
+
+    h4 {
+        @apply text-xl md:text-2xl;
+    }
+
+    h5 {
+        @apply text-lg;
+    }
+
+    span,
+    label {
+        @apply font-public-sans;
+    }
+}
+
+@layer utilities {
+    .neu-shadow {
+        @apply shadow-[4px_4px_0px_0px_rgba(0,_0,_0,_1)];
+    }
+}
+
+@layer components {
+    .card-wrapper {
+        @apply rounded-lg bg-white p-4;
+    }
+
+    .apply-dark {
+        @apply dark:border-zinc-600;
+    }
+
+    .apply-dark-mode-text {
+        @apply text-zinc-900 dark:text-zinc-100;
+    }
+
+    .form-wrapper {
+        @apply flex flex-col gap-4;
+    }
+
+    .heading-decoration::after {
+        @apply absolute -bottom-2 left-0 h-1 w-24 rounded-full bg-primary duration-500 content-[''];
+    }
+
+    .heading-decoration:hover::after {
+        @apply w-full;
+    }
+
+    .text-gradient {
+        @apply inline-block bg-gradient-to-l from-[#F39A00] to-[#FCC500] bg-clip-text pr-2 text-transparent;
+    }
+
+    .bg-gradient {
+        @apply bg-gradient-to-l from-[#F39A00] to-[#FCC500];
+    }
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    @apply h-1 w-1;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-white;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-primary;
+}
