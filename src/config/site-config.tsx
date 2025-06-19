@@ -152,10 +152,6 @@ export const siteConfig: SiteConfig = {
             label: 'Home',
             segment: 'home',
         },
-        {
-            label: 'Event',
-            segment: 'events',
-        },
     ],
     navItems: [
         {

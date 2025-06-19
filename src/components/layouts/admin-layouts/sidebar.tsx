@@ -7,7 +7,7 @@ import { Accordion, AccordionItem, Button, cn } from '@heroui/react'
 import { globalStore } from '@/store/global-store'
 import { ChevronRight, X } from 'lucide-react'
 import { sidebar, SidebarLink, SidebarSubCategoryLink } from '@/config/site-config'
-// import Logo from '@/components/partials/logo'
+import Logo from '@/components/partials/logo'
 // import { UserContext } from '@/provider/user-context'
 // import AccessControl from '@/components/partials/access-control'
 
@@ -26,7 +26,7 @@ export default function Sidebar(): JSX.Element {
     return (
         <>
             <aside
-                className={`${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-50 flex w-[calc(100%-6rem)] flex-col items-center gap-y-8 bg-primary px-2 py-4 duration-300 ease-in-out md:w-64 lg:translate-x-0 lg:duration-0`}
+                className={`${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-50 flex w-[calc(100%-6rem)] flex-col items-center gap-y-8 bg-white px-2 py-4 duration-300 ease-in-out md:w-64 lg:translate-x-0 lg:duration-0`}
             >
                 {/* close sidebar */}
                 <Button
@@ -39,10 +39,16 @@ export default function Sidebar(): JSX.Element {
                 />
 
                 {/* logo wrapper*/}
-                <div className='flex w-full flex-col items-start gap-4'>
+                <div className='flex w-full items-center gap-2'>
                     <Link href={'/'} onClick={() => setIsSidebarOpen(false)}>
-                        {/* <Logo /> */}
+                        <Logo className='w-12' />
                     </Link>
+
+                    <div className='flex flex-col'>
+                        <h1 className='text-lg font-bold uppercase'>Sahabat Kusuma</h1>
+
+                        <span className='text-sm text-gray-500'>Single Sign On</span>
+                    </div>
                 </div>
 
                 {/* navlinks wrapper*/}
@@ -73,10 +79,10 @@ export default function Sidebar(): JSX.Element {
                                                         <li className='relative' key={`link-${index}`}>
                                                             <Button
                                                                 onPress={() => setIsSidebarOpen(false)}
-                                                                className={`${pathname.includes(link.path) ? 'bg-primary/20 border-r-4 border-primary font-bold text-primary' : 'text-black hover:bg-secondary'} flex h-9 items-center justify-start gap-2 p-2 duration-150`}
+                                                                className={`${pathname.includes(link.path) ? 'bg-primary/20 border-r-4 border-primary font-bold text-primary' : 'text-black'} flex h-9 items-center justify-start gap-2 p-2 duration-150 hover:bg-secondary`}
                                                                 as={Link}
                                                                 variant='light'
-                                                                color='primary'
+                                                                color='secondary'
                                                                 href={link.path}
                                                                 startContent={link.icon}
                                                             >
@@ -84,7 +90,7 @@ export default function Sidebar(): JSX.Element {
                                                             </Button>
 
                                                             {['/admin/dashboard'].includes(link.path) && (
-                                                                <span className='absolute right-4 top-2 rounded-full bg-secondary px-1 text-xs text-warning'>
+                                                                <span className='absolute right-4 top-2 rounded-full px-1 text-xs text-warning'>
                                                                     soon
                                                                 </span>
                                                             )}
@@ -145,7 +151,7 @@ export default function Sidebar(): JSX.Element {
                                                                                 className={`${pathname.includes(child.path) ? 'bg-primary/20 border-r-4 border-primary font-bold text-primary' : 'text-black hover:bg-secondary'} flex h-9 items-center justify-start gap-2 p-2 duration-150`}
                                                                                 as={Link}
                                                                                 variant='light'
-                                                                                color='primary'
+                                                                                color='secondary'
                                                                                 href={child.path}
                                                                                 startContent={child.icon}
                                                                             >
