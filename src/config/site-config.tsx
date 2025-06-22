@@ -4,14 +4,12 @@ import {
     HouseIcon,
     CalendarDaysIcon,
     HandshakeIcon,
-    CalendarCogIcon,
     UserCogIcon,
     SlidersHorizontalIcon,
     Bolt,
     NotepadText,
     NotebookPen,
     Info,
-    UserCheckIcon,
     // CalendarClock,
 } from 'lucide-react'
 
@@ -46,39 +44,15 @@ export const sidebar: SidebarLink[] = [
         category: 'Management',
         sub_category: [
             {
-                name: 'Event',
+                name: 'Pegawai',
                 path: '/admin/managements/events',
                 icon: <CalendarDaysIcon className='w-4' />,
                 access_roles: ['DEVELOPER', 'ADMIN'],
             },
             {
-                name: 'Mitra',
+                name: 'Unit Kerja',
                 path: '/admin/managements/partners',
                 icon: <HandshakeIcon className='w-4' />,
-                access_roles: ['DEVELOPER', 'ADMIN'],
-            },
-            {
-                name: 'Peserta',
-                path: '/admin/managements/participants',
-                icon: <Users className='w-4' />,
-                access_roles: ['DEVELOPER', 'ADMIN'],
-            },
-            {
-                name: 'Registration',
-                path: '/admin/managements/registrations',
-                icon: <UserCheckIcon className='w-4' />,
-                access_roles: ['DEVELOPER', 'ADMIN'],
-            },
-            // {
-            //   name: 'Jadwal',
-            //   path: '/admin/managements/schedules',
-            //   icon: <CalendarClock className='w-4' />,
-            //   access_roles: ['DEVELOPER', 'ADMIN'],
-            // },
-            {
-                name: 'Kategori Event',
-                path: '/admin/managements/categories',
-                icon: <CalendarCogIcon className='w-4' />,
                 access_roles: ['DEVELOPER', 'ADMIN'],
             },
         ],
@@ -93,19 +67,9 @@ export const sidebar: SidebarLink[] = [
                 access_roles: ['DEVELOPER', 'ADMIN'],
                 children: [
                     {
-                        name: 'Volunteer',
-                        path: '/admin/settings/volunteers',
-                        access_roles: ['DEVELOPER', 'ADMIN'],
-                    },
-                    {
-                        name: 'Mitra',
-                        path: '/admin/settings/partners',
-                        access_roles: ['DEVELOPER', 'ADMIN'],
-                    },
-                    {
-                        name: 'USU (SSO)',
+                        name: 'User',
                         path: '/admin/settings/users',
-                        access_roles: ['DEVELOPER'],
+                        access_roles: ['DEVELOPER', 'ADMIN'],
                     },
                 ],
             },

@@ -6,17 +6,13 @@
 
 @layer base {
     :root {
-        scroll-behavior: smooth;
+        @apply font-body;
 
         --primary: 31 31 89;
         --secondary: 255 237 0;
         --tertiary: 255 237 0;
         --light: 225 225 225;
         --dark: 10 10 10;
-    }
-
-    html {
-        @apply font-public-sans;
     }
 
     h1 {
@@ -41,7 +37,7 @@
 
     span,
     label {
-        @apply font-public-sans;
+        @apply font-body;
     }
 }
 
@@ -56,32 +52,8 @@
         @apply rounded-lg bg-white p-4;
     }
 
-    .apply-dark {
-        @apply dark:border-zinc-600;
-    }
-
-    .apply-dark-mode-text {
-        @apply text-zinc-900 dark:text-zinc-100;
-    }
-
     .form-wrapper {
         @apply flex flex-col gap-4;
-    }
-
-    .heading-decoration::after {
-        @apply absolute -bottom-2 left-0 h-1 w-24 rounded-full bg-primary duration-500 content-[''];
-    }
-
-    .heading-decoration:hover::after {
-        @apply w-full;
-    }
-
-    .text-gradient {
-        @apply inline-block bg-gradient-to-l from-[#F39A00] to-[#FCC500] bg-clip-text pr-2 text-transparent;
-    }
-
-    .bg-gradient {
-        @apply bg-gradient-to-l from-[#F39A00] to-[#FCC500];
     }
 }
 

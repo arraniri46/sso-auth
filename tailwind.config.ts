@@ -32,7 +32,7 @@ const config: Config = {
             },
             fontFamily: {
                 inter: ['Inter', 'sans-serif'],
-                'public-sans': ['Public Sans', 'sans-serif'],
+                body: ['Public Sans', 'sans-serif'],
             },
         },
     },
