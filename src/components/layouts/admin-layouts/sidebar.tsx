@@ -26,7 +26,7 @@ export default function Sidebar(): JSX.Element {
     return (
         <>
             <aside
-                className={`${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-50 flex w-[calc(100%-6rem)] flex-col items-center gap-y-8 bg-white px-2 py-4 duration-300 ease-in-out md:w-64 lg:translate-x-0 lg:duration-0`}
+                className={`${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-50 flex w-[calc(100%-6rem)] flex-col items-center gap-y-8 bg-primary px-2 py-4 duration-300 ease-in-out md:w-64 lg:translate-x-0 lg:duration-0`}
             >
                 {/* close sidebar */}
                 <Button
@@ -45,9 +45,9 @@ export default function Sidebar(): JSX.Element {
                     </Link>
 
                     <div className='flex flex-col'>
-                        <h1 className='text-lg font-bold uppercase'>Sahabat Kusuma</h1>
+                        <h1 className='text-lg font-bold uppercase text-white'>Sahabat Kusuma</h1>
 
-                        <span className='text-sm text-gray-500'>Single Sign On</span>
+                        <span className='text-sm text-gray-300'>Single Sign On</span>
                     </div>
                 </div>
 
@@ -79,7 +79,7 @@ export default function Sidebar(): JSX.Element {
                                                         <li className='relative' key={`link-${index}`}>
                                                             <Button
                                                                 onPress={() => setIsSidebarOpen(false)}
-                                                                className={`${pathname.includes(link.path) ? 'bg-primary/20 border-r-4 border-primary font-bold text-primary' : 'text-black'} flex h-9 items-center justify-start gap-2 p-2 duration-150 hover:bg-secondary`}
+                                                                className={`${pathname.includes(link.path) ? 'bg-accent/20 border-accent border-r-4 font-bold' : 'text-white'} flex h-9 items-center justify-start gap-2 p-2 duration-150 hover:bg-secondary`}
                                                                 as={Link}
                                                                 variant='light'
                                                                 color='secondary'
@@ -110,20 +110,20 @@ export default function Sidebar(): JSX.Element {
                                                                 itemClasses={{
                                                                     base: 'ml-2',
                                                                     trigger: cn(
-                                                                        'w-full rounded-md !no-underline hover:bg-secondary/20 h-9 gap-2 pl-2',
+                                                                        'w-full rounded-md !no-underline hover:bg-accent/20 h-9 gap-2 pl-2',
                                                                     ),
                                                                     indicator: 'mr-2 -rotate-180',
                                                                     title: cn('pr-2 font-semibold text-sm', {
                                                                         '': activeKey,
                                                                     }),
-                                                                    startContent: cn({
+                                                                    startContent: cn('text-white', {
                                                                         '': activeKey,
                                                                     }),
                                                                 }}
                                                             >
                                                                 <AccordionItem
                                                                     classNames={{
-                                                                        title: 'text-sm font-normal',
+                                                                        title: 'text-sm text-white font-normal',
                                                                         base: 'p-0',
                                                                         content: 'pl-4',
                                                                     }}
@@ -148,7 +148,7 @@ export default function Sidebar(): JSX.Element {
                                                                             <Button
                                                                                 key={`child-${index}`}
                                                                                 onPress={() => setIsSidebarOpen(false)}
-                                                                                className={`${pathname.includes(child.path) ? 'bg-primary/20 border-r-4 border-primary font-bold text-primary' : 'text-black hover:bg-secondary'} flex h-9 items-center justify-start gap-2 p-2 duration-150`}
+                                                                                className={`${pathname.includes(child.path) ? 'border-accent bg-accent/20 border-r-4 font-bold text-white' : 'text-white hover:bg-secondary'} flex h-9 items-center justify-start gap-2 p-2 duration-150`}
                                                                                 as={Link}
                                                                                 variant='light'
                                                                                 color='secondary'

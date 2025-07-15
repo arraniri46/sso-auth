@@ -15,7 +15,7 @@ const config: Config = {
                 // foreground: 'var(--foreground)',
                 primary: 'rgb(var(--primary) / <alpha-value>)',
                 secondary: 'rgb(var(--secondary) / <alpha-value>)',
-                tertiary: 'rgb(var(--tertiary) / <alpha-value>)',
+                accent: 'rgb(var(--accent) / <alpha-value>)',
                 light: 'rgb(var(--light) / <alpha-value>)',
                 dark: 'rgb(var(--dark) / <alpha-value>)',
             },

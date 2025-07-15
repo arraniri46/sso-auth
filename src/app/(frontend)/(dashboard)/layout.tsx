@@ -33,7 +33,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <Suspense fallback={<LoadingView isFullScreen />}>
             <Sidebar />
 
-            <div className={`ml-auto min-h-screen p-4 lg:w-[calc(100%-16rem)]`}>
+            <div className={`ml-auto min-h-screen p-4 lg:w-[calc(100%-16rem)] lg:p-6`}>
                 <Navbar />
 
                 <div className='mt-4'>

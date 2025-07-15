@@ -10,6 +10,7 @@ import {
     NotepadText,
     NotebookPen,
     Info,
+    AppWindowIcon,
     // CalendarClock,
 } from 'lucide-react'
 
@@ -45,14 +46,20 @@ export const sidebar: SidebarLink[] = [
         sub_category: [
             {
                 name: 'Pegawai',
-                path: '/admin/managements/events',
+                path: '/admin/management/employees',
                 icon: <CalendarDaysIcon className='w-4' />,
                 access_roles: ['DEVELOPER', 'ADMIN'],
             },
             {
-                name: 'Unit Kerja',
-                path: '/admin/managements/partners',
+                name: 'Departemen',
+                path: '/admin/management/departments',
                 icon: <HandshakeIcon className='w-4' />,
+                access_roles: ['DEVELOPER', 'ADMIN'],
+            },
+            {
+                name: 'Aplikasi',
+                path: '/admin/management/applications',
+                icon: <AppWindowIcon className='w-4' />,
                 access_roles: ['DEVELOPER', 'ADMIN'],
             },
         ],
