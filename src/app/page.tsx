@@ -8,7 +8,7 @@ export default function Home() {
     return (
         <main className=''>
             {/* <!-- Navigation --> */}
-            <nav className='sticky top-0 z-50 border-b border-gray-100 bg-white py-4'>
+            <nav className='fixed inset-x-0 top-0 z-50 bg-white py-4'>
                 <div className='container mx-auto flex items-center justify-between px-4'>
                     <div className='text-2xl font-bold text-primary'>SAHABAT KUSUMA</div>
 
@@ -60,12 +60,15 @@ export default function Home() {
             </nav>
 
             {/* <!-- Hero Section --> */}
-            <section className='relative overflow-hidden'>
-                <div className='container mx-auto flex flex-col items-center px-4 py-16 md:flex-row md:py-24'>
+            <header className='relative flex min-h-screen justify-center overflow-hidden bg-[url("/webp/asset-hero-bg.webp")] bg-cover bg-center bg-no-repeat'>
+                {/* overlay */}
+                <div className='absolute inset-0 z-20 bg-white/85'></div>
+
+                <div className='container relative z-40 mx-auto flex flex-col items-center justify-center px-4 py-16 md:flex-row md:py-24 lg:py-40'>
                     <div className='animate-slide-up mb-12 md:mb-0 md:w-1/2'>
-                        <h1 className='mb-6 text-4xl font-bold leading-tight text-primary md:text-5xl'>
-                            Solusi Layanan Terpadu <br />
-                            <span className='text-accent'>Untuk Kebutuhan Anda</span>
+                        <h1 className='mb-6 text-4xl font-bold leading-tight text-accent md:text-5xl'>
+                            Portal Layanan Satu Pintu <br />
+                            <span className='text-primary'>Kantor Wilayah Kementerian Hukum Sumatera Utara</span>
                         </h1>
                         <p className='mb-8 max-w-lg text-lg text-gray-600'>
                             Sahabat Kusuma menyediakan layanan unggulan dengan komitmen penuh dari pimpinan untuk
@@ -82,7 +85,7 @@ export default function Home() {
                     </div>
                     <div className='animate-float flex justify-center md:w-1/2'>
                         <div className='relative'>
-                            <div className='h-64 w-64 rounded-full bg-primary/10 md:h-80 md:w-80'></div>
+                            <div className='h-64 w-64 rounded-full bg-primary/80 md:h-80 md:w-80'></div>
                             <div className='absolute -right-6 -top-6 flex h-32 w-32 items-center justify-center rounded-2xl bg-accent shadow-sm'>
                                 <span className='text-4xl font-bold text-primary'>461M+</span>
                             </div>
@@ -93,7 +96,7 @@ export default function Home() {
                         </div>
                     </div>
                 </div>
-            </section>
+            </header>
 
             {/* <!-- Stats Section --> */}
             <section className='bg-gray-50 py-16'>
