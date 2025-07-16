@@ -32,7 +32,7 @@ export default function Sidebar(): JSX.Element {
                 <Button
                     onPress={() => setIsSidebarOpen(false)}
                     className='absolute right-2 top-2 lg:hidden'
-                    startContent={<X className='w-5 text-primary' />}
+                    startContent={<X className='w-5 text-white' />}
                     radius='sm'
                     variant='light'
                     isIconOnly
@@ -47,7 +47,7 @@ export default function Sidebar(): JSX.Element {
                     <div className='flex flex-col'>
                         <h1 className='text-lg font-bold uppercase text-white'>Sahabat Kusuma</h1>
 
-                        <span className='text-sm text-gray-300'>Single Sign On</span>
+                        <span className='text-sm text-gray-300'>Centralized Access Control</span>
                     </div>
                 </div>
 
@@ -79,7 +79,7 @@ export default function Sidebar(): JSX.Element {
                                                         <li className='relative' key={`link-${index}`}>
                                                             <Button
                                                                 onPress={() => setIsSidebarOpen(false)}
-                                                                className={`${pathname.includes(link.path) ? 'bg-accent/20 border-accent border-r-4 font-bold' : 'text-white'} flex h-9 items-center justify-start gap-2 p-2 duration-150 hover:bg-secondary`}
+                                                                className={`${pathname.includes(link.path) ? 'border-r-4 border-accent bg-accent/20 font-bold' : 'text-white'} flex h-9 items-center justify-start gap-2 p-2 duration-150 hover:bg-secondary`}
                                                                 as={Link}
                                                                 variant='light'
                                                                 color='secondary'
@@ -148,7 +148,7 @@ export default function Sidebar(): JSX.Element {
                                                                             <Button
                                                                                 key={`child-${index}`}
                                                                                 onPress={() => setIsSidebarOpen(false)}
-                                                                                className={`${pathname.includes(child.path) ? 'border-accent bg-accent/20 border-r-4 font-bold text-white' : 'text-white hover:bg-secondary'} flex h-9 items-center justify-start gap-2 p-2 duration-150`}
+                                                                                className={`${pathname.includes(child.path) ? 'border-r-4 border-accent bg-accent/20 font-bold text-white' : 'text-white hover:bg-secondary'} flex h-9 items-center justify-start gap-2 p-2 duration-150`}
                                                                                 as={Link}
                                                                                 variant='light'
                                                                                 color='secondary'

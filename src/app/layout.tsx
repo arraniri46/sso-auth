@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import NextTopLoader from 'nextjs-toploader'
 
 export const metadata: Metadata = {
     title: 'NextJS Starter Kit',
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
     return (
         <html lang='en'>
-            <body className='bg-gray-100'>{children}</body>
+            <body className='bg-gray-100'>
+                <NextTopLoader color='#ffed00' showSpinner={false} />
+                {children}
+            </body>
         </html>
     )
 }

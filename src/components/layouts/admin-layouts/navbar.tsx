@@ -30,7 +30,7 @@ export default function Navbar(): JSX.Element {
                 <Button
                     onPress={() => setIsSidebarOpen(!isSidebarOpen)}
                     className='lg:hidden'
-                    startContent={<MenuIcon className='w-5 text-primary' />}
+                    startContent={<MenuIcon className='w-5 text-white' />}
                     variant='light'
                     radius='sm'
                     aria-label='Open Sidebar'

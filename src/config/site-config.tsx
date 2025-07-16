@@ -82,7 +82,7 @@ export const sidebar: SidebarLink[] = [
             },
             {
                 name: 'Hak Akses',
-                path: '/admin/settings/roles',
+                path: '/admin/setting/roles',
                 icon: <SlidersHorizontalIcon className='w-4' />,
                 access_roles: ['DEVELOPER'],
             },
