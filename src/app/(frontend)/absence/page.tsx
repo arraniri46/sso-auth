@@ -72,7 +72,7 @@ export default function AbsencePage() {
                 </div>
 
                 {/* Cards Grid */}
-                <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+                <div className='grid grid-cols-2 gap-4 lg:grid-cols-4'>
                     {cards.map((card) => {
                         const IconComponent = card.icon
                         return (
@@ -108,7 +108,7 @@ export default function AbsencePage() {
                 </div>
 
                 {/* Summary Footer */}
-                <div className='mt-12 rounded-xl border border-white/20 bg-white/60 p-6 backdrop-blur-sm'>
+                <div className='mt-12 rounded-xl border border-[#002147] bg-[#002147]/10 p-6 backdrop-blur-sm'>
                     <div className='flex items-center justify-between text-base'>
                         <span className='text-xl font-semibold text-slate-600'>Total Pegawai:</span>
                         <span className='text-2xl font-semibold text-slate-800'>{totalEmployees}</span>
