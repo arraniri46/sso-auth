@@ -1,137 +1,119 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client'
 
 import { useEffect, useState } from 'react'
+import { CheckCircle, Clock, AlertCircle, XCircle } from 'lucide-react'
 
 export default function AbsencePage() {
-    // states
-    const [data, setData] = useState<{ id: number; nama: string; status: string }[]>([])
-    const [currentPage, setCurrentPage] = useState(1)
-    const itemsPerPage = 5
+    const [data, setData] = useState({
+        hadir: 0,
+        izin: 0,
+        sakit: 0,
+        absen: 0,
+    })
 
-    // Hitung data untuk ditampilkan
-    const totalPages = Math.ceil(data.length / itemsPerPage)
-    const startIndex = (currentPage - 1) * itemsPerPage
-    const currentData = data.slice(startIndex, startIndex + itemsPerPage)
-
+    // ambil data dari localStorage
     useEffect(() => {
-        // Ambil data dari localStorage
-        const savedAbsensi = localStorage.getItem('absensi')
-        const savedPegawai = localStorage.getItem('pegawai')
-
-        if (savedAbsensi && savedPegawai) {
-            const absensi = JSON.parse(savedAbsensi)
-            const pegawai = JSON.parse(savedPegawai)
-
-            // Gabungkan data absensi dengan nama pegawai
-            const mergedData = absensi.map((a: any) => {
-                const peg = pegawai.find((p: any) => p.id === a.pegawaiId)
-                return {
-                    id: a.id,
-                    nama: peg ? peg.nama : 'Unknown',
-                    status: a.status,
-                }
-            })
-            setData(mergedData)
+        const stored = localStorage.getItem('absensi')
+        if (stored) {
+            setData(JSON.parse(stored))
         }
     }, [])
 
-    // Style status
-    const statusStyle = (status: string) => {
-        switch (status) {
-            case 'Hadir':
-                return 'bg-green-100 text-green-700'
-            case 'Absen':
-                return 'bg-red-100 text-red-700'
-            case 'Izin':
-                return 'bg-yellow-100 text-yellow-700'
-            default:
-                return 'bg-gray-100 text-gray-700'
-        }
-    }
+    const cards = [
+        {
+            label: 'Hadir',
+            value: data.hadir || 0,
+            color: 'bg-emerald-100 border-emerald-200 text-emerald-900',
+            icon: CheckCircle,
+            iconColor: 'text-emerald-600',
+        },
+        {
+            label: 'Izin',
+            value: data.izin || 0,
+            color: 'bg-amber-100 border-amber-200 text-amber-900',
+            icon: Clock,
+            iconColor: 'text-amber-600',
+        },
+        {
+            label: 'Sakit',
+            value: data.sakit || 0,
+            color: 'bg-rose-100 border-rose-200 text-rose-900',
+            icon: AlertCircle,
+            iconColor: 'text-rose-600',
+        },
+        {
+            label: 'Absen',
+            value: data.absen || 0,
+            color: 'bg-slate-100 border-slate-200 text-slate-900',
+            icon: XCircle,
+            iconColor: 'text-slate-600',
+        },
+    ]
+
+    // Calculate total employees
+    const totalEmployees = data.hadir + data.izin + data.sakit + data.absen
 
     return (
-        <main className='mx-auto'>
-            <div className='flex min-h-screen flex-col bg-gray-50'>
+        <main className='min-h-screen bg-white p-6'>
+            <div className='mx-auto max-w-7xl'>
                 {/* Header */}
-                <header className='bg-[#002147] p-4 text-white shadow-md'>
-                    <div className='mx-auto flex max-w-6xl items-center justify-between'>
-                        <h1 className='text-xl font-bold'>Absensi Pegawai</h1>
-                        <span className='text-sm'>Kementerian Hukum</span>
-                    </div>
-                </header>
-
-                {/* Main */}
-                <main className='mx-auto w-full max-w-6xl flex-1 p-6'>
-                    {/* Judul */}
-                    <section className='mb-6'>
-                        <h2 className='text-2xl font-semibold text-[#002147]'>Daftar Absensi Hari Ini</h2>
-                        <p className='text-sm text-gray-600'>Tanggal: 17 September 2025</p>
-                    </section>
-
-                    {/* Tabel */}
-                    <section className='overflow-x-auto rounded-lg bg-white shadow'>
-                        <table className='min-w-full text-sm'>
-                            <thead className='bg-[#FFD700] text-[#002147]'>
-                                <tr>
-                                    <th className='px-4 py-3 text-left'>No</th>
-                                    <th className='px-4 py-3 text-left'>Nama Pegawai</th>
-                                    <th className='px-4 py-3 text-left'>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {currentData.map((item, idx) => (
-                                    <tr key={item.id} className='border-b'>
-                                        <td className='px-4 py-3'>{startIndex + idx + 1}</td>
-                                        <td className='px-4 py-3'>{item.nama}</td>
-                                        <td className='px-4 py-3'>
-                                            <span
-                                                className={`rounded-full px-3 py-1 text-xs font-medium ${statusStyle(
-                                                    item.status,
-                                                )}`}
-                                            >
-                                                {item.status}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </section>
-
-                    {/* Pagination */}
-                    <section className='mt-4 flex items-center justify-between'>
-                        <button
-                            disabled={currentPage === 1}
-                            onClick={() => setCurrentPage((p) => p - 1)}
-                            className='rounded bg-[#002147] px-3 py-1 text-white disabled:opacity-50'
-                        >
-                            Prev
-                        </button>
-                        <span className='text-sm'>
-                            Halaman {currentPage} dari {totalPages}
+                <div className='mb-12'>
+                    <h1 className='mb-3 text-4xl font-semibold text-[#002147]'>Dashboard Absensi</h1>
+                    <p className='text-lg text-[#002147]'>
+                        Ringkasan kehadiran pegawai hari ini{' '}
+                        <span className='font-bold text-yellow-500'>
+                            (
+                            {new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
+                            )
                         </span>
-                        <button
-                            disabled={currentPage === totalPages}
-                            onClick={() => setCurrentPage((p) => p + 1)}
-                            className='rounded bg-[#FFD700] px-3 py-1 text-[#002147] disabled:opacity-50'
-                        >
-                            Next
-                        </button>
-                    </section>
+                    </p>
+                </div>
 
-                    {/* Tombol Admin */}
-                    {/* <section className='mt-6 flex justify-end'>
-                        <button className='rounded bg-[#FFD700] px-4 py-2 font-semibold text-[#002147] shadow hover:bg-yellow-400'>
-                            Kelola Data
-                        </button>
-                    </section> */}
-                </main>
+                {/* Cards Grid */}
+                <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+                    {cards.map((card) => {
+                        const IconComponent = card.icon
+                        return (
+                            <div
+                                key={card.label}
+                                className={`group relative overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${card.color}`}
+                            >
+                                {/* Background Pattern */}
+                                <div className='absolute inset-0 opacity-5'>
+                                    <div className='h-full w-full bg-gradient-to-br from-transparent via-white to-transparent'></div>
+                                </div>
 
-                {/* Footer */}
-                <footer className='bg-[#002147] p-4 text-center text-white'>
-                    <p className='text-xs'>&copy; 2025 Kementerian Hukum - Sistem Absensi Pegawai</p>
-                </footer>
+                                {/* Content */}
+                                <div className='relative'>
+                                    <div className='mb-4 flex items-center justify-between'>
+                                        <IconComponent className={`h-6 w-6 ${card.iconColor}`} />
+                                        <div
+                                            className={`h-2 w-2 rounded-full ${card.iconColor.replace('text-', 'bg-')} opacity-60`}
+                                        ></div>
+                                    </div>
+
+                                    <div className='space-y-2'>
+                                        <p className='text-xl font-medium opacity-70'>{card.label}</p>
+                                        <p className='text-6xl font-bold tracking-tight'>{card.value}</p>
+                                    </div>
+                                </div>
+
+                                {/* Subtle hover effect */}
+                                <div className='absolute inset-0 bg-white opacity-0 transition-opacity duration-300 group-hover:opacity-5'></div>
+                            </div>
+                        )
+                    })}
+                </div>
+
+                {/* Summary Footer */}
+                <div className='mt-12 rounded-xl border border-white/20 bg-white/60 p-6 backdrop-blur-sm'>
+                    <div className='flex items-center justify-between text-base'>
+                        <span className='text-xl font-semibold text-slate-600'>Total Pegawai:</span>
+                        <span className='text-2xl font-semibold text-slate-800'>{totalEmployees}</span>
+                    </div>
+                </div>
             </div>
         </main>
     )
